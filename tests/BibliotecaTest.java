@@ -1,3 +1,4 @@
+
 import biblioteca.Biblioteca;
 import biblioteca.Libro;
 
@@ -11,9 +12,13 @@ public class BibliotecaTest {
     }
 
     public static void main(String[] args) {
+
+        // Pruebas originales v1.0
+
         Biblioteca b = new Biblioteca();
         Libro a = b.agregar("Libro A", "Autor A");
         Libro c = b.agregar("Libro B", "Autor B");
+
         comprobar(a.id() != c.id() && b.listar().size() == 2, "Alta e identificadores únicos");
         comprobar(a.disponible(), "Disponibilidad inicial");
         comprobar(b.prestar(a.id(), "Ana") && !b.listar().get(0).disponible(), "Préstamo");
@@ -23,9 +28,89 @@ public class BibliotecaTest {
         comprobar(!b.devolver(a.id()), "Rechazar devolución duplicada");
         comprobar(b.eliminar(a.id()) && b.listar().size() == 1, "Eliminar libro disponible");
         comprobar(!b.prestar(999, "Ana") && !b.devolver(999) && !b.eliminar(999), "ID inexistente");
+
         boolean invalido = false;
-        try { b.agregar(" ", "Autor"); } catch (IllegalArgumentException ex) { invalido = true; }
+
+        try {
+            b.agregar(" ", "Autor");
+        } catch (IllegalArgumentException ex) {
+            invalido = true;
+        }
+
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
+
+
+        // Nuevas pruebas v1.1 - Edición de libros
+
+        Biblioteca biblioteca = new Biblioteca();
+
+        Libro libro = biblioteca.agregar("Libro original", "Autor original");
+
+        int id = libro.id();
+
+        // T11: Editar un libro existente
+
+        boolean editado = biblioteca.editarLibro(id, "El principito", "Antoine de Saint-Exupery");
+
+        comprobar(editado
+                && biblioteca.listar().get(0).titulo().equals("El principito")
+                && biblioteca.listar().get(0).autor().equals("Antoine de Saint-Exupery"),
+                "Editar libro existente");
+
+        // T12: Editar un ID inexistente
+
+        comprobar(!biblioteca.editarLibro(999, "Nuevo libro", "Nuevo autor")
+                && biblioteca.listar().size() == 1,
+                "Rechazar edición de ID inexistente");
+
+        // T13: Editar con título vacío
+
+        boolean tituloInvalido = false;
+
+        try {
+            biblioteca.editarLibro(id, "", "Nuevo autor");
+        } catch (IllegalArgumentException ex) {
+            tituloInvalido = true;
+        }
+
+        comprobar(tituloInvalido
+                && biblioteca.listar().get(0).titulo().equals("El principito")
+                && biblioteca.listar().get(0).autor().equals("Antoine de Saint-Exupery"),
+                "Rechazar edición con título vacío");
+
+        // T14: Editar con autor vacío
+
+        boolean autorInvalido = false;
+
+        try {
+            biblioteca.editarLibro(id, "Nuevo título", "");
+        } catch (IllegalArgumentException ex) {
+            autorInvalido = true;
+        }
+
+        comprobar(autorInvalido
+                && biblioteca.listar().get(0).titulo().equals("El principito")
+                && biblioteca.listar().get(0).autor().equals("Antoine de Saint-Exupery"),
+                "Rechazar edición con autor vacío");
+
+        // T15: Editar un libro prestado
+
+        biblioteca.prestar(id, "Pablo");
+
+        boolean editadoPrestado = biblioteca.editarLibro(id, "Nuevo título", "Nuevo autor");
+
+        comprobar(editadoPrestado
+                && !biblioteca.listar().get(0).disponible()
+                && biblioteca.listar().get(0).prestatario().equals("Pablo")
+                && biblioteca.listar().get(0).titulo().equals("Nuevo título")
+                && biblioteca.listar().get(0).autor().equals("Nuevo autor"),
+                "Editar libro conservando el préstamo");
+
+        // T16: Conservar el ID original
+
+        comprobar(biblioteca.listar().get(0).id() == id,
+                "Conservar ID original después de editar");
+
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
