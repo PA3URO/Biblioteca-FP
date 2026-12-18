@@ -41,6 +41,18 @@ public class Biblioteca {
         return true;
     }
 
+    public boolean editarLibro(int id, String titulo, String autor) {
+    Libro libro = libros.get(id);
+
+    if (libro == null) {
+        return false;
+    }
+
+    libros.put(id, new Libro(id, validar(titulo),
+            validar(autor), libro.prestatario()));
+
+    return true;
+}
     private static String validar(String texto) {
         if (texto == null || texto.isBlank()) {
             throw new IllegalArgumentException("El texto no puede estar vacío.");
