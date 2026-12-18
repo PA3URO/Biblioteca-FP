@@ -11,3 +11,27 @@ El programa está dividido en tres clases para separar interfaz, datos y lógica
 `Main` llama a los métodos de `Biblioteca`; esta clase utiliza un `LinkedHashMap<Integer, Libro>` para almacenar los libros y conservar el orden de inserción. Un libro está disponible cuando `prestatario` es `null`. Al prestar o devolver, se crea un nuevo record con el estado actualizado. El ID es secuencial y no se reutiliza durante una ejecución.
 
 Los datos residen en RAM. Esta versión no implementa búsquedas, categorías, plazos de devolución ni persistencia en disco. Son posibilidades de mejora, no requisitos obligatorios: cada alumno debe imaginar tres mejoras propias para el Reto 1.2.
+
+## Mejora v1.1 - Edición de libros
+
+Para incorporar la edición de libros se mantendrá la estructura original del programa, formada por las clases Main, Libro y Biblioteca.
+
+### Responsabilidades de las clases
+
+| Clase | Responsabilidad |
+|---|---|
+| Main | Mostrar la nueva opción del menú y solicitar el ID, el título y el autor. |
+| Libro | Representar los datos actualizados del libro. |
+| Biblioteca | Buscar el libro por su ID, validar los datos y actualizar el catálogo. |
+
+### Funcionamiento
+
+La clase Main solicitará los nuevos datos al usuario y llamará a un método de la clase Biblioteca.
+
+Biblioteca comprobará que el ID existe y que el título y el autor no están vacíos.
+
+Como Libro es un record, se creará un nuevo objeto con el título y el autor actualizados, conservando el ID y el prestatario original.
+
+El nuevo objeto sustituirá al anterior dentro del LinkedHashMap.
+
+Si los datos introducidos no son válidos, se mostrará un mensaje de error y se conservarán los datos originales.
