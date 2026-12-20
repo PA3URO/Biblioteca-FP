@@ -81,6 +81,23 @@ public class Biblioteca {
 
         return librosPrestados() * 100.0 / totalLibros();
     }
+    // Consulta por prestatario - v1.3
+
+public List<Libro> consultarPorPrestatario(String nombre) {
+    nombre = validar(nombre);
+
+    List<Libro> resultados = new ArrayList<>();
+
+    for (Libro libro : libros.values()) {
+        if (!libro.disponible()) {
+            if (libro.prestatario().equalsIgnoreCase(nombre)) {
+                resultados.add(libro);
+            }
+        }
+    }
+
+    return resultados;
+}
     private static String validar(String texto) {
         if (texto == null || texto.isBlank()) {
             throw new IllegalArgumentException("El texto no puede estar vacío.");
