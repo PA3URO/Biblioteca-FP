@@ -134,3 +134,26 @@ public class BibliotecaTest {
 - Pruebas fallidas: 0.
 
 Todas las pruebas se han ejecutado correctamente.
+
+## Pruebas v1.2 - Estadísticas de la biblioteca
+
+| ID | Prueba | Resultado esperado | Estado |
+|---|---|---|---|
+| T17 | Cantidad total de libros | 4 libros | PASS |
+| T18 | Cantidad de libros disponibles | 3 libros | PASS |
+| T19 | Cantidad de libros prestados | 1 libro | PASS |
+| T20 | Porcentaje de libros prestados | 25 % | PASS |
+| T21 | Biblioteca vacía | Todos los valores a cero | PASS |
+| T22 | Estadísticas después de un préstamo | 2 disponibles, 2 prestados y 50 % | PASS |
+| T23 | Estadísticas después de una devolución | 3 disponibles, 1 prestado y 25 % | PASS |
+
+### Resultados de las pruebas v1.2
+
+- Pruebas originales v1.0: 10 superadas.
+- Pruebas de edición v1.1: 6 superadas.
+- Nuevas pruebas de estadísticas v1.2: 7 superadas.
+- Total de pruebas ejecutadas: 23.
+- Pruebas superadas: 23.
+- Pruebas fallidas: 0.
+
+Las estadísticas funcionan correctamente y las funcionalidades anteriores se mantienen operativas.
