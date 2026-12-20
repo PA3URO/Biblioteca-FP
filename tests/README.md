@@ -157,3 +157,25 @@ Todas las pruebas se han ejecutado correctamente.
 - Pruebas fallidas: 0.
 
 Las estadísticas funcionan correctamente y las funcionalidades anteriores se mantienen operativas.
+
+## Nuevas pruebas v1.3 - Consulta por prestatario
+
+| ID | Prueba | Resultado esperado | Estado |
+|---|---|---|---|
+| T24 | Consultar prestatario con un libro | Mostrar el libro prestado | PASS |
+| T25 | Consultar prestatario con varios libros | Mostrar todos sus libros prestados | PASS |
+| T26 | Consultar prestatario sin préstamos | Devolver una lista vacía | PASS |
+| T27 | Consultar con mayúsculas y minúsculas | Obtener los mismos resultados | PASS |
+| T28 | Consultar con nombre vacío | Rechazar la consulta | PASS |
+| T29 | Consultar después de una devolución | Excluir el libro devuelto | PASS |
+
+### Resultados acumulados
+
+- Pruebas originales v1.0: 10 superadas.
+- Pruebas de edición v1.1: 6 superadas.
+- Pruebas de estadísticas v1.2: 7 superadas.
+- Pruebas de consulta por prestatario v1.3: 6 superadas.
+- Total de pruebas ejecutadas: 29.
+- Pruebas superadas: 29.
+- Pruebas fallidas: 0.
+- Porcentaje de éxito: 100 %.

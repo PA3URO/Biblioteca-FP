@@ -126,3 +126,56 @@ Libros disponibles: 7
 Libros prestados: 3
 Porcentaje de préstamos: 30 %
 ```
+
+
+## Mejora v1.3 - Consulta por prestatario
+
+Esta mejora permitirá consultar los libros que tiene
+prestados una persona mediante su nombre.
+
+### Instrucciones de uso
+
+1. Seleccionar la opción 8 del menú principal.
+2. Introducir el nombre del prestatario.
+3. Consultar los libros que tiene actualmente en préstamo.
+4. El programa mostrará el ID, título y autor de cada libro.
+
+### Funcionamiento
+
+- Buscar los libros asociados al nombre introducido.
+- Mostrar únicamente los libros que están prestados a esa persona.
+- Si el prestatario no tiene libros en préstamo, mostrar un mensaje informativo.
+- Los libros disponibles no aparecerán en los resultados.
+
+### Validaciones
+
+- El nombre del prestatario no puede estar vacío.
+- Se eliminarán los espacios innecesarios al principio y al final del nombre.
+- La búsqueda no distinguirá entre mayúsculas y minúsculas.
+- La consulta no modificará los datos de los libros ni su estado de préstamo.
+
+### Ejemplo de uso
+
+```text
+8. Consultar libros por prestatario
+
+Opción: 8
+Nombre del prestatario: Pablo
+
+--- Libros prestados a Pablo ---
+
+1 | Don Quijote de la Mancha | Miguel de Cervantes
+2 | La metamorfosis | Franz Kafka
+```
+
+Si el prestatario no tiene libros en préstamo:
+
+```text
+No se encontraron libros prestados a esta persona.
+```
+
+Si se introduce un nombre vacío:
+
+```text
+Entrada no válida: El texto no puede estar vacío.
+```

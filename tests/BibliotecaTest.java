@@ -172,6 +172,63 @@ public class BibliotecaTest {
                 && estadisticas.librosPrestados() == 1
                 && estadisticas.porcentajePrestados() == 25.0,
                 "Estadísticas después de una devolución");
+                        // Nuevas pruebas v1.3 - Consulta por prestatario
+
+        Biblioteca consultas = new Biblioteca();
+
+        Libro prestamo1 = consultas.agregar("Don Quijote", "Miguel de Cervantes");
+        Libro prestamo2 = consultas.agregar("La metamorfosis", "Franz Kafka");
+        Libro prestamo3 = consultas.agregar("El principito", "Antoine de Saint-Exupery");
+
+        consultas.prestar(prestamo1.id(), "Pablo");
+        consultas.prestar(prestamo3.id(), "Ana");
+
+        // T24: Consultar un prestatario con un libro
+
+        comprobar(consultas.consultarPorPrestatario("Pablo").size() == 1
+                && consultas.consultarPorPrestatario("Pablo").get(0).id() == prestamo1.id(),
+                "Consultar prestatario con un libro");
+
+        // T25: Consultar un prestatario con varios libros
+
+        consultas.prestar(prestamo2.id(), "Pablo");
+
+        comprobar(consultas.consultarPorPrestatario("Pablo").size() == 2
+                && consultas.consultarPorPrestatario("Pablo").get(0).id() == prestamo1.id()
+                && consultas.consultarPorPrestatario("Pablo").get(1).id() == prestamo2.id(),
+                "Consultar prestatario con varios libros");
+
+        // T26: Consultar un prestatario sin préstamos
+
+        comprobar(consultas.consultarPorPrestatario("Luis").isEmpty(),
+                "Consultar prestatario sin préstamos");
+
+        // T27: Consultar con mayúsculas y minúsculas
+
+        comprobar(consultas.consultarPorPrestatario("PABLO").size() == 2
+                && consultas.consultarPorPrestatario("pablo").size() == 2,
+                "Consulta sin distinguir mayúsculas y minúsculas");
+
+        // T28: Consultar con un nombre vacío
+
+        boolean nombreInvalido = false;
+
+        try {
+            consultas.consultarPorPrestatario(" ");
+        } catch (IllegalArgumentException ex) {
+            nombreInvalido = true;
+        }
+
+        comprobar(nombreInvalido,
+                "Rechazar consulta con nombre vacío");
+
+        // T29: Consultar después de una devolución
+
+        consultas.devolver(prestamo1.id());
+
+        comprobar(consultas.consultarPorPrestatario("Pablo").size() == 1
+                && consultas.consultarPorPrestatario("Pablo").get(0).id() == prestamo2.id(),
+                "Consulta después de una devolución");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
