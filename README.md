@@ -96,3 +96,33 @@ Esta mejora permitirá modificar el título y el autor de un libro existente sin
 - Nuevo autor: Paulo Coelho
 
 El programa actualizará los datos del libro y conservará su identificación y estado de préstamo.
+
+## Mejora v1.2 - Estadísticas de la biblioteca
+
+Esta mejora permite consultar un resumen del estado actual
+de la biblioteca desde el menú principal.
+
+### Funcionamiento
+
+- Seleccionar la opción 7 del menú principal.
+- Mostrar el total de libros registrados.
+- Mostrar la cantidad de libros disponibles.
+- Mostrar la cantidad de libros prestados.
+- Mostrar el porcentaje de libros en préstamo.
+
+### Cálculo del porcentaje
+
+Porcentaje = (libros prestados / total de libros) * 100.
+
+Si no hay libros registrados, todos los valores serán 0
+y el porcentaje será 0 %.
+
+### Ejemplo de uso
+
+```text
+--- Estadísticas de la biblioteca ---
+Total de libros: 10
+Libros disponibles: 7
+Libros prestados: 3
+Porcentaje de préstamos: 30 %
+```
