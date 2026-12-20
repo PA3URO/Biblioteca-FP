@@ -58,3 +58,42 @@ estructura original del programa.
 
 Si el total de libros es 0, el porcentaje será 0
 para evitar una división entre cero.
+
+
+## Mejora v1.3 - Consulta por prestatario
+
+Para incorporar la consulta por prestatario se mantendrá
+la estructura original del programa, formada por las
+clases Main, Libro y Biblioteca.
+
+### Responsabilidades de las clases
+
+| Clase | Responsabilidad |
+|---|---|
+| Main | Mostrar la opción 8 del menú, solicitar el nombre del prestatario y mostrar los resultados. |
+| Biblioteca | Buscar los libros prestados a la persona indicada y validar el nombre introducido. |
+| Libro | Proporcionar el ID, título, autor y nombre del prestatario. |
+
+### Funcionamiento
+
+La clase Main solicitará el nombre del prestatario
+y llamará a un método de la clase Biblioteca.
+
+Biblioteca recorrerá los libros almacenados en el
+LinkedHashMap y comprobará cuáles están prestados
+a la persona indicada.
+
+Los libros encontrados se almacenarán en una lista
+que será devuelta a la clase Main para mostrar
+los resultados por consola.
+
+### Validaciones
+
+- El nombre del prestatario no puede estar vacío.
+- Se eliminarán los espacios al principio y al final.
+- La búsqueda no distinguirá entre mayúsculas y minúsculas.
+- Los libros disponibles no se incluirán en los resultados.
+- Si no existen coincidencias, se mostrará un mensaje informativo.
+
+Esta consulta no modificará los datos del catálogo
+ni el estado de préstamo de los libros.
