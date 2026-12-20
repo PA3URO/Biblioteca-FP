@@ -52,7 +52,35 @@ public class Biblioteca {
             validar(autor), libro.prestatario()));
 
     return true;
-}
+}    // Estadísticas de la biblioteca - v1.2
+
+    public int totalLibros() {
+        return libros.size();
+    }
+
+    public int librosDisponibles() {
+        int disponibles = 0;
+
+        for (Libro libro : libros.values()) {
+            if (libro.disponible()) {
+                disponibles++;
+            }
+        }
+
+        return disponibles;
+    }
+
+    public int librosPrestados() {
+        return totalLibros() - librosDisponibles();
+    }
+
+    public double porcentajePrestados() {
+        if (totalLibros() == 0) {
+            return 0.0;
+        }
+
+        return librosPrestados() * 100.0 / totalLibros();
+    }
     private static String validar(String texto) {
         if (texto == null || texto.isBlank()) {
             throw new IllegalArgumentException("El texto no puede estar vacío.");
