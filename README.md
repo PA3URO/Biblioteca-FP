@@ -69,3 +69,30 @@ Cada alumno debe crear y gestionar su propio repositorio, completar las tres Mil
 Publicar la versión inicial en `main`, crear `develop` desde ella y publicar ambas ramas. Crear una rama por Issue. Las ramas DOCS y FEATURE parten de develop; TEST puede partir de FEATURE para probar la mejora. Cuando las tres tareas estén listas, abrir las PR e integrar en orden DOCS, FEATURE y TEST mediante merge commits. Las PR de Issues apuntan a `develop` (usar `Refs #N`). Al integrar las tres tareas de una Milestone en `develop`, abrir una PR de `develop` a `main` con `Closes #N` para cada Issue que se completa. Revisar personalmente los cambios, integrar, actualizar ramas y crear el tag/release correspondiente. No trabajar directamente en `main` ni `develop`. Consultar [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 Las plantillas de ramas, commits, Milestones y Releases se consultan manualmente. Crear las etiquetas que falten antes de abrir Issues. No subir `out/` ni datos locales.
+
+## v1.1 - Edición de libros (funcionalidad prevista)
+
+Esta mejora permitirá modificar el título y el autor de un libro existente sin necesidad de eliminarlo y volverlo a registrar.
+
+### Instrucciones de uso
+
+1. Seleccionar la opción 6. Editar libro.
+2. Introducir el ID del libro que se desea modificar.
+3. Introducir el nuevo título.
+4. Introducir el nuevo autor.
+5. Listar los libros para comprobar los cambios.
+
+### Validaciones
+
+- El ID del libro debe existir.
+- El título y el autor no pueden estar vacíos.
+- El libro debe conservar su ID original.
+- El estado de préstamo y el prestatario no deben modificarse.
+
+### Ejemplo de uso
+
+- ID: 3
+- Nuevo título: Once minutos
+- Nuevo autor: Paulo Coelho
+
+El programa actualizará los datos del libro y conservará su identificación y estado de préstamo.
