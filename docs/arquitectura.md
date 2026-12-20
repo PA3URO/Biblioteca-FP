@@ -35,3 +35,26 @@ Como Libro es un record, se creará un nuevo objeto con el título y el autor ac
 El nuevo objeto sustituirá al anterior dentro del LinkedHashMap.
 
 Si los datos introducidos no son válidos, se mostrará un mensaje de error y se conservarán los datos originales.
+
+## Mejora v1.2 - Estadísticas de la biblioteca
+
+Para incorporar las estadísticas se mantendrá la
+estructura original del programa.
+
+### Responsabilidades de las clases
+
+| Clase | Responsabilidad |
+|---|---|
+| Main | Mostrar la nueva opción del menú y los resultados. |
+| Biblioteca | Calcular las estadísticas de los libros. |
+| Libro | Proporcionar información sobre el estado del libro. |
+
+### Cálculo de las estadísticas
+
+- Total: cantidad de libros registrados.
+- Disponibles: libros sin prestatario.
+- Prestados: libros con prestatario.
+- Porcentaje: (libros prestados / total de libros) * 100.
+
+Si el total de libros es 0, el porcentaje será 0
+para evitar una división entre cero.

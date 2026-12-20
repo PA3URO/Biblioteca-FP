@@ -110,7 +110,68 @@ public class BibliotecaTest {
 
         comprobar(biblioteca.listar().get(0).id() == id,
                 "Conservar ID original después de editar");
+        // Nuevas pruebas v1.2 - Estadísticas de la biblioteca
 
+        Biblioteca estadisticas = new Biblioteca();
+
+        Libro libro1 = estadisticas.agregar("Libro A", "Autor A");
+        estadisticas.agregar("Libro B", "Autor B");
+        estadisticas.agregar("Libro C", "Autor C");
+        estadisticas.agregar("Libro D", "Autor D");
+
+        estadisticas.prestar(libro1.id(), "Pablo");
+
+        // T17: Cantidad total de libros
+
+        comprobar(estadisticas.totalLibros() == 4,
+                "Cantidad total de libros");
+
+        // T18: Cantidad de libros disponibles
+
+        comprobar(estadisticas.librosDisponibles() == 3,
+                "Cantidad de libros disponibles");
+
+        // T19: Cantidad de libros prestados
+
+        comprobar(estadisticas.librosPrestados() == 1,
+                "Cantidad de libros prestados");
+
+        // T20: Porcentaje de libros prestados
+
+        comprobar(estadisticas.porcentajePrestados() == 25.0,
+                "Porcentaje de libros prestados");
+
+        // T21: Biblioteca vacía
+
+        Biblioteca vacia = new Biblioteca();
+
+        comprobar(vacia.totalLibros() == 0
+                && vacia.librosDisponibles() == 0
+                && vacia.librosPrestados() == 0
+                && vacia.porcentajePrestados() == 0.0,
+                "Estadísticas de biblioteca vacía");
+
+        // T22: Actualizar estadísticas después de un préstamo
+
+        Libro libro2 = estadisticas.listar().get(1);
+
+        estadisticas.prestar(libro2.id(), "Ana");
+
+        comprobar(estadisticas.totalLibros() == 4
+                && estadisticas.librosDisponibles() == 2
+                && estadisticas.librosPrestados() == 2
+                && estadisticas.porcentajePrestados() == 50.0,
+                "Estadísticas después de un préstamo");
+
+        // T23: Actualizar estadísticas después de una devolución
+
+        estadisticas.devolver(libro1.id());
+
+        comprobar(estadisticas.totalLibros() == 4
+                && estadisticas.librosDisponibles() == 3
+                && estadisticas.librosPrestados() == 1
+                && estadisticas.porcentajePrestados() == 25.0,
+                "Estadísticas después de una devolución");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
